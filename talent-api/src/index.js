@@ -103,7 +103,7 @@ async function loadSchool(env, slug) {
 
   // First load after the upgrade: convert the old format (a plain list with featured flags).
   const legacy = await env.TALENT.get(`artists:${slug}`, "json");
-  if (!legacy) return { artists: [], featured: [] };
+  if (!legacy) return { artists: [], featured: [], frontPage: {} };   // a chapter with no artists yet
   const artists = [];
   const sorted = [...legacy].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   for (const old of sorted) {
